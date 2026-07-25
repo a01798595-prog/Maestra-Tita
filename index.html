@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aventuras Matemáticas — con Maestra Tita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum: #6B1E4F;
+    --plum-deep: #4A1437;
+    --blush: #FBEAF0;
+    --blush-deep: #F5D8E4;
+    --marigold: #F2A93C;
+    --coral: #F0654A;
+    --coral-btn: #C93A24;
+    --coral-deep: #D94E36;
+    --sage: #6F9E7C;
+    --ink: #3A2A2E;
+    --cream: #FFFBF7;
+    --paper-line: rgba(107,30,79,0.14);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--blush);
+    color:var(--ink);
+    font-family:'Nunito', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    color:var(--plum);
+    margin:0;
+    line-height:1.05;
+  }
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  /* Reduced motion respect */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,234,240,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--paper-line);
+  }
+  .nav-inner{
+    max-width:1120px;margin:0 auto;padding:16px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem;color:var(--plum);}
+  .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--coral-btn);display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem;flex-shrink:0;}
+  .nav-cta{
+    background:var(--coral-btn); color:white; border:none; border-radius:999px;
+    padding:11px 22px; font-family:'Nunito',sans-serif; font-weight:800; font-size:0.92rem;
+    cursor:pointer; text-decoration:none; display:inline-block;
+    transition:transform .18s ease, box-shadow .18s ease;
+    box-shadow:0 6px 14px rgba(201,58,36,0.28);
+  }
+  .nav-cta:hover{transform:translateY(-2px); box-shadow:0 10px 18px rgba(201,58,36,0.36);}
+  .nav-cta:focus-visible, .btn:focus-visible, a:focus-visible{outline:3px solid var(--plum); outline-offset:3px;}
+
+  /* ---------- PAPEL PICADO DIVIDER ---------- */
+  .picado{
+    height:34px; position:relative; display:flex; align-items:flex-start;
+    justify-content:center; gap:2px; overflow:hidden;
+    background:transparent;
+  }
+  .picado::before{
+    content:""; position:absolute; top:9px; left:0; right:0; height:2px;
+    background:repeating-linear-gradient(90deg, var(--plum) 0 10px, transparent 10px 14px);
+    opacity:0.55;
+  }
+  .picado span{
+    width:22px;height:22px;margin-top:9px;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    flex-shrink:0;
+  }
+  .picado span:nth-child(4n+1){background:var(--coral);}
+  .picado span:nth-child(4n+2){background:var(--marigold);}
+  .picado span:nth-child(4n+3){background:var(--sage);}
+  .picado span:nth-child(4n){background:var(--plum);}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:64px 0 40px;}
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:48px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--cream); border:1px solid var(--paper-line);
+    padding:6px 14px; border-radius:999px; font-weight:700; font-size:0.82rem;
+    color:var(--plum); margin-bottom:22px;
+  }
+  .hero h1{font-size:clamp(2.1rem, 4.2vw, 3.4rem); font-weight:600; letter-spacing:-0.01em;}
+  .hero h1 em{font-style:italic; color:var(--coral);}
+  .hero p.lead{
+    font-size:1.15rem; line-height:1.55; color:var(--ink); opacity:0.85;
+    margin:22px 0 30px; max-width:46ch;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; align-items:center;}
+  .btn-primary{
+    background:var(--coral-btn); color:white; border:none; border-radius:999px;
+    padding:16px 30px; font-family:'Nunito',sans-serif; font-weight:800; font-size:1rem;
+    cursor:pointer; text-decoration:none; display:inline-block;
+    box-shadow:0 10px 24px rgba(201,58,36,0.32);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 14px 28px rgba(201,58,36,0.4);}
+  .btn-secondary{
+    color:var(--plum); font-weight:800; text-decoration:none; padding:16px 6px;
+    border-bottom:2px solid var(--plum); opacity:0.85;
+  }
+  .btn-secondary:hover{opacity:1;}
+
+  /* Storybook illustration frame */
+  .story-frame{
+    position:relative; background:var(--cream);
+    border-radius:22px; padding:26px;
+    box-shadow:0 24px 50px -16px rgba(107,30,79,0.28);
+    transform:rotate(1.2deg);
+  }
+  .story-frame::after{
+    content:"";
+    position:absolute; inset:10px;
+    border:1.5px dashed var(--paper-line);
+    border-radius:14px;
+    pointer-events:none;
+  }
+  .page-curl{
+    position:absolute; bottom:-14px; right:22px; width:60px; height:60px;
+    background:linear-gradient(135deg, transparent 50%, var(--blush-deep) 50%);
+    border-bottom-right-radius:18px;
+    box-shadow:-6px 6px 10px rgba(107,30,79,0.12);
+    transform:rotate(1.2deg);
+  }
+
+  /* ---------- PROBLEM STATS BAND ---------- */
+  .band{background:var(--plum); color:var(--cream); padding:56px 0;}
+  .band .kicker{color:var(--marigold); font-weight:800; letter-spacing:0.06em; text-transform:uppercase; font-size:0.85rem;}
+  .stat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:36px; margin-top:28px;}
+  .stat-num{font-family:'Fraunces',serif; font-size:clamp(2.4rem,5vw,3.6rem); font-weight:700; color:var(--cream); line-height:1;}
+  .stat-label{margin-top:8px; font-size:0.98rem; opacity:0.86; max-width:26ch;}
+  .stat-source{margin-top:34px; font-size:0.78rem; opacity:0.68;}
+  .stat-source a{color:var(--marigold); text-decoration:underline;}
+
+  /* ---------- HOW IT WORKS ---------- */
+  .section{padding:76px 0;}
+  .section-head{max-width:640px; margin:0 auto 52px; text-align:center;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(1.7rem,3.2vw,2.3rem); font-weight:600;}
+  .section-head p{margin-top:14px; opacity:0.8; font-size:1.05rem; line-height:1.5;}
+
+  .steps{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:22px; counter-reset:step;
+  }
+  .step{
+    background:var(--cream); border-radius:18px; padding:26px 22px;
+    border:1px solid var(--paper-line); position:relative;
+  }
+  .step-num{
+    font-family:'Fraunces',serif; font-weight:700; font-size:1.5rem;
+    color:var(--coral); margin-bottom:12px; display:block;
+  }
+  .step h3{font-size:1.08rem; font-weight:600; margin-bottom:8px; color:var(--plum);}
+  .step p{font-size:0.92rem; line-height:1.5; opacity:0.82; margin:0;}
+  .step-connector{
+    position:absolute; top:34px; right:-22px; width:22px; height:2px;
+    background:repeating-linear-gradient(90deg, var(--paper-line) 0 5px, transparent 5px 8px);
+  }
+
+  /* ---------- MAESTRA TITA FEATURE ---------- */
+  .tita-feature{
+    display:grid; grid-template-columns:0.85fr 1.15fr; gap:52px; align-items:center;
+  }
+  .tita-card{
+    background:var(--blush-deep); border-radius:20px; padding:8px;
+  }
+  .tita-quote{
+    background:var(--cream); border-radius:14px; padding:26px;
+    font-family:'Fraunces',serif; font-style:italic; color:var(--plum);
+    font-size:1.15rem; line-height:1.5; margin-top:18px;
+  }
+  .tita-quote span{display:block; font-family:'Nunito',sans-serif; font-style:normal; font-weight:700; font-size:0.82rem; color:var(--ink); opacity:0.75; margin-top:12px;}
+
+  /* ---------- TRACTION ---------- */
+  .traction{background:var(--sage); color:var(--ink); padding:52px 0;}
+  .traction-row{display:flex; flex-wrap:wrap; gap:44px; justify-content:center; text-align:center;}
+  .traction-num{font-family:'Fraunces',serif; font-size:2.2rem; font-weight:700; color:var(--plum-deep);}
+  .traction-label{font-size:0.88rem; opacity:1; margin-top:4px; color:var(--ink);}
+  .partners{
+    margin-top:40px; padding-top:32px; border-top:1px solid rgba(58,42,46,0.2);
+    display:flex; flex-wrap:wrap; gap:14px 28px; justify-content:center;
+    font-weight:700; font-size:0.85rem; opacity:1; letter-spacing:0.01em; color:var(--ink);
+  }
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{padding:88px 0 70px; text-align:center;}
+  .final-cta h2{font-size:clamp(2rem,4.5vw,2.9rem); font-weight:600; max-width:16ch; margin:0 auto;}
+  .final-cta p{margin:20px auto 34px; max-width:52ch; opacity:0.8; font-size:1.05rem;}
+
+  footer{padding:34px 0 44px; text-align:center; font-size:0.82rem; opacity:0.72;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr; gap:40px;}
+    .story-frame{transform:none; order:-1;}
+    .page-curl{display:none;}
+    .stat-grid{grid-template-columns:1fr; gap:28px; text-align:center;}
+    .steps{grid-template-columns:1fr 1fr; gap:18px;}
+    .step-connector{display:none;}
+    .tita-feature{grid-template-columns:1fr;}
+    .traction-row{gap:28px;}
+  }
+  @media (max-width:520px){
+    .steps{grid-template-columns:1fr;}
+    .nav-cta{padding:9px 16px; font-size:0.82rem;}
+  }
+
+  /* subtle reveal on load */
+  .reveal{animation:riseIn 0.7s ease both;}
+  .reveal.delay-1{animation-delay:.1s;}
+  .reveal.delay-2{animation-delay:.2s;}
+  @keyframes riseIn{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="brand-mark">✎</span>Aventuras Matemáticas</div>
+    <a class="nav-cta" href="https://pmt1primaria220726.lovable.app" target="_blank" rel="noopener">Probar la demo</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">✨ Educación primaria · México</span>
+      <h1>Las matemáticas se entienden mejor <em>contadas por alguien que te quiere.</em></h1>
+      <p class="lead">Aventuras Matemáticas es un cuento interactivo narrado por Maestra Tita, una abuela que acompaña a cada niño a resolver misiones, coleccionar objetos y aprender matemáticas sin miedo a equivocarse.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="https://pmt1primaria220726.lovable.app" target="_blank" rel="noopener">Comenzar la aventura ✨</a>
+        <a class="btn-secondary" href="#como-funciona">Ver cómo funciona</a>
+      </div>
+    </div>
+
+    <div class="reveal delay-1" style="position:relative;">
+      <div class="story-frame">
+        <svg viewBox="0 0 420 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de Maestra Tita, una abuela, contando un cuento a un niño">
+          <title>Maestra Tita contando un cuento</title>
+          <rect x="0" y="0" width="420" height="380" rx="14" fill="#FBEAF0"/>
+          <!-- warm lamp glow -->
+          <circle cx="330" cy="70" r="90" fill="#F2A93C" opacity="0.16"/>
+          <!-- chair shadow -->
+          <ellipse cx="210" cy="345" rx="150" ry="16" fill="#6B1E4F" opacity="0.08"/>
+
+          <!-- Grandmother body -->
+          <path d="M120 340 Q110 240 150 200 Q170 175 215 175 Q260 175 280 205 Q315 245 305 340 Z" fill="#8C5A7A"/>
+          <!-- shawl -->
+          <path d="M130 250 Q210 290 300 245 L300 340 Q210 315 130 340 Z" fill="#6F9E7C"/>
+          <path d="M130 250 Q210 290 300 245" fill="none" stroke="#5C8468" stroke-width="4"/>
+          <!-- head -->
+          <circle cx="215" cy="150" r="52" fill="#E8B896"/>
+          <!-- hair bun + hair -->
+          <path d="M163 150 Q158 95 215 92 Q272 95 267 150 Q272 120 215 112 Q158 120 163 150 Z" fill="#E7E7E7"/>
+          <circle cx="215" cy="88" r="20" fill="#E7E7E7"/>
+          <!-- glasses -->
+          <circle cx="196" cy="152" r="14" fill="none" stroke="#4A1437" stroke-width="3.5"/>
+          <circle cx="234" cy="152" r="14" fill="none" stroke="#4A1437" stroke-width="3.5"/>
+          <line x1="210" y1="150" x2="220" y2="150" stroke="#4A1437" stroke-width="3.5"/>
+          <!-- smile -->
+          <path d="M200 172 Q215 184 230 172" fill="none" stroke="#4A1437" stroke-width="3" stroke-linecap="round"/>
+          <!-- cheeks -->
+          <circle cx="184" cy="165" r="7" fill="#F0654A" opacity="0.25"/>
+          <circle cx="246" cy="165" r="7" fill="#F0654A" opacity="0.25"/>
+
+          <!-- Child sitting in front -->
+          <path d="M255 340 Q248 275 280 258 Q305 246 328 262 Q350 278 344 340 Z" fill="#F2A93C"/>
+          <circle cx="298" cy="235" r="34" fill="#C98652"/>
+          <path d="M268 235 Q270 200 298 198 Q326 200 328 235 Q326 214 298 210 Q270 214 268 235Z" fill="#3A2A2E"/>
+          <path d="M288 250 Q298 258 308 250" fill="none" stroke="#3A2A2E" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- open storybook between them -->
+          <path d="M190 300 Q215 288 240 300 L240 330 Q215 320 190 330 Z" fill="#FFFBF7" stroke="#6B1E4F" stroke-width="2"/>
+          <path d="M215 294 L215 324" stroke="#6B1E4F" stroke-width="1.5"/>
+          <path d="M197 305 h30 M197 313 h26" stroke="#F0654A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M223 305 h12 M223 313 h16" stroke="#F2A93C" stroke-width="2" stroke-linecap="round"/>
+
+          <!-- floating collected objects -->
+          <g opacity="0.95">
+            <rect x="60" y="70" width="26" height="26" rx="6" fill="#F0654A" transform="rotate(-12 73 83)"/>
+            <circle cx="345" cy="150" r="14" fill="#7FA98C"/>
+            <path d="M85 210 l10 -18 l10 18 z" fill="#F2A93C"/>
+          </g>
+        </svg>
+      </div>
+      <div class="page-curl" aria-hidden="true"></div>
+    </div>
+  </div>
+</header>
+
+<div class="picado" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <span class="kicker">El problema</span>
+    <div class="stat-grid">
+      <div class="reveal">
+        <div class="stat-num">7.6M</div>
+        <div class="stat-label">niños en México no resuelven operaciones matemáticas básicas.</div>
+      </div>
+      <div class="reveal delay-1">
+        <div class="stat-num">27<span style="font-size:0.4em;">/100</span></div>
+        <div class="stat-label">jóvenes terminan la preparatoria — la base que abre paso a mejores oportunidades.</div>
+      </div>
+      <div class="reveal delay-2">
+        <div class="stat-num">+81%</div>
+        <div class="stat-label">más sueldo para quienes sí logran completar su educación media superior.</div>
+      </div>
+    </div>
+    <div class="stat-source">Fuente: <a href="https://imco.org.mx/compara-carreras-2024-formamos-el-talento-que-mexico-necesita/" target="_blank" rel="noopener">IMCO, Compara Carreras 2024</a> — verificar vigencia antes de citar en otros materiales.</div>
+  </div>
+</section>
+
+<div class="picado" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<section class="section" id="como-funciona">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2>Un cuento que se juega, no un cuestionario que se llena</h2>
+      <p>Cada niño vive la historia a su propio ritmo, y Maestra Tita va narrando y acompañando en cada paso.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <h3>Crea su cuenta</h3>
+        <p>El niño elige su apodo y diseña su propio personaje — sin datos personales, solo apodo y grado.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <h3>Tita cuenta la historia</h3>
+        <p>Maestra Tita narra el cuento paso a paso, con personajes y misiones que se sienten como una aventura real.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <h3>Resuelve y recolecta</h3>
+        <p>En el camino, el niño resuelve misiones matemáticas y gana objetos que se usan dentro del cuento.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step">
+        <span class="step-num">04</span>
+        <h3>Tita da su retro</h3>
+        <p>Con cariño y paciencia, Maestra Tita celebra los aciertos y guía sin miedo cuando algo no sale a la primera.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="picado" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<section class="section">
+  <div class="wrap tita-feature">
+    <div>
+      <span class="eyebrow">La corazón de la marca</span>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.1rem); font-weight:600; margin-top:14px;">Maestra Tita nació de una abuela real</h2>
+      <p style="margin-top:16px; opacity:0.82; line-height:1.6;">No inventamos un personaje de marketing — Maestra Tita empezó como el apodo cariñoso de la abuela que inspiró este proyecto. Esa calidez es la que buscamos que cada niño sienta al aprender: nunca "incorrecto", nunca "mal" — siempre "casi, vamos paso a paso".</p>
+      <div class="tita-quote">
+        "Equivocarse también ayuda a aprender."
+        <span>— Parte del lenguaje emocionalmente seguro de Maestra Tita</span>
+      </div>
+    </div>
+    <div class="tita-card">
+      <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maestra Tita sonriendo">
+        <title>Retrato de Maestra Tita</title>
+        <rect width="400" height="320" rx="16" fill="#FFFBF7"/>
+        <circle cx="200" cy="150" r="150" fill="#F2A93C" opacity="0.1"/>
+        <ellipse cx="200" cy="290" rx="120" ry="14" fill="#6B1E4F" opacity="0.08"/>
+        <path d="M100 300 Q90 190 140 160 Q165 140 200 140 Q235 140 260 160 Q310 190 300 300 Z" fill="#6F9E7C"/>
+        <circle cx="200" cy="115" r="66" fill="#E8B896"/>
+        <path d="M138 115 Q132 48 200 44 Q268 48 262 115 Q268 78 200 68 Q132 78 138 115 Z" fill="#E7E7E7"/>
+        <circle cx="200" cy="40" r="24" fill="#E7E7E7"/>
+        <circle cx="177" cy="118" r="17" fill="none" stroke="#4A1437" stroke-width="4"/>
+        <circle cx="223" cy="118" r="17" fill="none" stroke="#4A1437" stroke-width="4"/>
+        <line x1="194" y1="116" x2="206" y2="116" stroke="#4A1437" stroke-width="4"/>
+        <path d="M180 145 Q200 162 220 145" fill="none" stroke="#4A1437" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="162" cy="135" r="9" fill="#F0654A" opacity="0.28"/>
+        <circle cx="238" cy="135" r="9" fill="#F0654A" opacity="0.28"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="traction">
+  <div class="wrap">
+    <div class="traction-row">
+      <div class="reveal"><div class="traction-num">+500</div><div class="traction-label">niños en el piloto</div></div>
+      <div class="reveal delay-1"><div class="traction-num">3</div><div class="traction-label">escuelas participantes</div></div>
+      <div class="reveal delay-2"><div class="traction-num">3</div><div class="traction-label">meses de prueba</div></div>
+    </div>
+    <div class="partners">
+      <span>Gobierno del Estado de México</span>
+      <span>·</span>
+      <span>Institute for the Future of Education, Tec de Monterrey</span>
+      <span>·</span>
+      <span>MIT</span>
+      <span>·</span>
+      <span>BTEM</span>
+    </div>
+  </div>
+</section>
+
+<div class="picado" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<section class="final-cta">
+  <div class="wrap">
+    <h2>Todos necesitamos una Maestra Tita.</h2>
+    <p>Sin anuncios, sin pagos ocultos, sin recopilar datos personales sensibles del niño. Diseñado para 1.° a 3.° de primaria en México.</p>
+    <a class="btn-primary" href="https://pmt1primaria220726.lovable.app" target="_blank" rel="noopener">Comenzar la aventura ✨</a>
+  </div>
+</section>
+
+<footer>
+  Hecho con cariño para niñas y niños de México 🇲🇽
+</footer>
+
+</body>
+</html>
